@@ -1,6 +1,18 @@
-# 砺警 · 手机体验版（Vercel 静态部署）
+# 砺警 · 手机体验版（静态部署）
 
-这个目录就是可直接上传到 Vercel 的站点：
+## 当前已上线
+
+因为这边的 Vercel API 连接不稳定，先用 **GitHub Pages** 上线了一个可用链接：
+
+```text
+https://xingyu8999.github.io/lijing/
+```
+
+仓库：https://github.com/xingyu8999/lijing
+
+要绑定 `lijing.maxingyu.cn`，只需要再加一条 DNS（见文末）。
+
+这个目录同样可以直接上传到 Vercel：
 
 - `index.html`：单文件手机体验版，CSS / JS / 15 道题 / 5 个考试节点全部内嵌
 - `vercel.json`：静态站点配置
@@ -61,8 +73,34 @@ vercel --prod
 
 完整系统仍在 `01-系统`，需要 Python 服务；这个手机版是独立体验版。
 
+## 绑定 lijing.maxingyu.cn（GitHub Pages 路径）
+
+1. 阿里云 DNS 增加：
+
+```text
+记录类型：CNAME
+主机记录：lijing
+记录值：xingyu8999.github.io
+TTL：600
+```
+
+不要动根域名 `@` 和 `www`（它们还在 Vercel）。
+
+2. 打开 https://github.com/xingyu8999/lijing/settings/pages
+3. Custom domain 填 `lijing.maxingyu.cn` → Save
+4. 等 GitHub 校验 DNS 并签发 HTTPS，勾选 Enforce HTTPS
+
+完成后地址是：
+
+```text
+https://lijing.maxingyu.cn/
+```
+
 ## 验证
 
-- 浏览器控制台无 JS 错误
+- GitHub Pages 状态：built
+- GitHub Pages 地址：https://xingyu8999.github.io/lijing/
+- 本地浏览器控制台无 JS 错误
 - 5 题快测、判分、解析、结果页、错题重做、本机持久化已测试
 - 390×844 手机视口检查通过
+- 桌面 1280×900 居中显示检查通过
