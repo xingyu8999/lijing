@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>砺警 · 手机体验版</title>
+<meta name="theme-color" content="#0b2440">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  :root{
+    --navy:#0b2440;--navy2:#173a5c;--ink:#17293d;--muted:#68768a;
+    --paper:#f4f1e9;--card:#ffffff;--line:#e5e2da;--line2:#eeeae1;
+    --gold:#c9a227;--copper:#b39060;--green:#2d755c;--red:#b73d33;--blue:#2f6fa8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:#e7e2d7;color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,sans-serif}
+  body{min-height:100vh}
+  button,input,textarea{font-family:inherit}
+  button{cursor:pointer}
+  .app{position:relative;max-width:500px;margin:0 auto;min-height:100vh;min-height:100dvh;
+    background:var(--paper);box-shadow:0 0 60px rgba(11,36,64,.14);overflow:hidden;display:flex;flex-direction:column}
+  @media(max-width:540px){.app{max-width:none;box-shadow:none}}
+  .topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;
+    gap:10px;padding:calc(14px + env(safe-area-inset-top)) 18px 12px;background:rgba(246,243,236,.94);backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(229,226,218,.8)}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy)}
+  .brand .mark{width:34px;height:34px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;
+    font-size:20px;font-weight:800;border:1px solid var(--gold);line-height:1;flex:none}
+  .brand b{display:block;font-size:16px;letter-spacing:2px;line-height:1.15}
+  .brand small{display:block;font-size:9.5px;color:var(--muted);letter-spacing:.2px;margin-top:2px}
+  .offline{font-size:10px;color:#7d5a0e;background:#fbf1d8;border:1px solid #efdda9;border-radius:999px;
+    padding:4px 9px;white-space:nowrap}
+  main{flex:1;padding:0 16px calc(84px + env(safe-area-inset-bottom))}
+  .page{display:none;animation:fade .18s ease}
+  .page.on{display:block}
+  @keyframes fade{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:none}}
+  .eyebrow{font-size:10.5px;letter-spacing:1.6px;color:var(--copper);text-transform:uppercase;margin:18px 2px 7px}
+  h1{font-size:27px;letter-spacing:-.6px;line-height:1.3;margin:0 2px 4px;color:var(--navy)}
+  .lead{font-size:12.5px;color:var(--muted);margin:0 2px 16px;line-height:1.7}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(140deg,#0b2440 0%,#143555 62%,#1a4266 100%);
+    color:#fff;border-radius:18px;padding:20px 20px 18px;margin:14px 0 14px;
+    box-shadow:0 12px 28px rgba(11,36,64,.18)}
+  .hero:before{content:"";position:absolute;right:-34px;top:-42px;width:180px;height:180px;border-radius:50%;
+    border:1px solid rgba(201,162,39,.35);box-shadow:0 0 0 22px rgba(201,162,39,.05),0 0 0 44px rgba(201,162,39,.035)}
+  .hero:after{content:"";position:absolute;right:38px;bottom:-64px;width:150px;height:150px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.12)}
+  .hero .tag{position:relative;z-index:1;font-size:10px;letter-spacing:1.2px;color:#e6cf91}
+  .hero h2{position:relative;z-index:1;font-size:25px;line-height:1.35;margin:8px 0 7px;letter-spacing:-.3px}
+  .hero p{position:relative;z-index:1;font-size:12px;line-height:1.7;color:#cdd9e6;margin:0 0 16px;max-width:82%}
+  .hero .cta{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;background:#f6f0e2;color:var(--navy);
+    border:0;border-radius:10px;padding:10px 15px;font-size:12.5px;font-weight:700}
+  .hero .cta small{font-weight:400;color:#7a6a4e;font-size:10px}
+  .hero .ghost{position:relative;z-index:1;display:inline-block;margin-left:6px;color:#e8d5a0;font-size:11.5px;text-decoration:none;
+    border-bottom:1px dashed rgba(232,213,160,.45);padding-bottom:2px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 16px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 11px;min-width:0}
+  .stat span{display:block;font-size:10px;color:var(--muted);margin-bottom:7px}
+  .stat b{display:block;font-size:21px;color:var(--navy);line-height:1.1}
+  .stat small{display:block;font-size:9.5px;color:var(--muted);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .section{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:19px 2px 9px}
+  .section h3{font-size:14px;margin:0;color:var(--navy);letter-spacing:.2px}
+  .section a,.section button{border:0;background:none;color:var(--copper);font-size:10.5px;padding:0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .mod{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 12px;text-align:left;color:var(--ink);
+    min-height:88px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+  .mod .ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:14px;
+    background:#f1f5fa;color:var(--blue);border:1px solid #e1ebf5}
+  .mod b{font-size:12.5px;display:block;color:var(--navy)}
+  .mod small{font-size:10px;color:var(--muted);display:block;margin-top:4px;line-height:1.5}
+  .mod.gold .ico{background:#fbf3df;color:#8a6516;border-color:#f0e0b8}
+  .mod.green .ico{background:#edf6f1;color:var(--green);border-color:#d5eadf}
+  .exambox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center}
+  .examdate{width:56px;height:62px;flex:none;border-radius:11px;background:var(--navy);color:#fff;text-align:center;padding-top:8px}
+  .examdate b{display:block;font-size:22px;line-height:1}
+  .examdate small{display:block;font-size:9px;color:#d9c58d;margin-top:4px}
+  .exambox .info{min-width:0;flex:1}
+  .exambox .info b{display:block;font-size:12.5px;line-height:1.5;color:var(--navy)}
+  .exambox .info span{display:block;font-size:10.5px;color:var(--muted);margin-top:5px}
+  .days{color:var(--red);font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chip{font-size:10.5px;color:#735415;background:#fbf1d8;border:1px solid #efdda9;border-radius:999px;padding:4px 8px}
+  .chip.blue{color:#27547b;background:#eef5fb;border-color:#dbe8f4}
+  .note{font-size:10.5px;color:var(--muted);line-height:1.75;margin:12px 2px 0}
+  .divider{height:1px;background:var(--line);margin:18px 0}
+  .seg{display:flex;background:#ebe6dc;border-radius:11px;padding:3px;gap:3px;margin:12px 0 10px}
+  .seg button{flex:1;border:0;background:none;border-radius:8px;padding:8px 6px;font-size:11.5px;color:var(--muted)}
+  .seg button.on{background:#fff;color:var(--navy);font-weight:700;box-shadow:0 1px 5px rgba(11,36,64,.08)}
+  .topics{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+  .topics::-webkit-scrollbar{display:none}
+  .topics button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;font-size:10.5px;color:var(--muted)}
+  .topics button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .progress{display:flex;align-items:center;gap:8px;margin:2px 2px 10px}
+  .progress .bar{flex:1;height:4px;background:#e5e0d4;border-radius:99px;overflow:hidden}
+  .progress .bar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .2s}
+  .progress span{font-size:10.5px;color:var(--muted);white-space:nowrap}
+  .qcard{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px 14px 14px;
+    box-shadow:0 5px 18px rgba(11,36,64,.045)}
+  .qmeta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .qmeta span{font-size:10px;color:var(--muted);background:#f4f2ec;border-radius:5px;padding:3px 7px}
+  .qmeta .topic{color:#27547b;background:#edf4fa}
+  .qstem{font-size:15px;line-height:1.8;color:var(--ink);white-space:pre-wrap;margin:0 0 13px;letter-spacing:.1px}
+  .options{display:grid;gap:8px}
+  .opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;background:#fbfaf7;border:1px solid var(--line);
+    border-radius:10px;padding:11px 11px;font-size:12.5px;line-height:1.65;color:var(--ink)}
+  .opt .key{flex:none;width:23px;height:23px;border-radius:7px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;
+    font-size:11px;color:var(--navy);font-weight:700;margin-top:1px}
+  .opt small{display:block;font-size:9.5px;color:var(--muted);margin-top:3px}
+  .opt.correct{border-color:#8fc4a9;background:#f0f8f3}
+  .opt.correct .key{background:var(--green);border-color:var(--green);color:#fff}
+  .opt.wrong{border-color:#e0aaa5;background:#fcf3f1}
+  .opt.wrong .key{background:var(--red);border-color:var(--red);color:#fff}
+  .opt.dim{opacity:.58}
+  .feedback{margin-top:12px;border-radius:10px;padding:11px 12px;font-size:11.5px;line-height:1.75;display:none}
+  .feedback.on{display:block}
+  .feedback.ok{background:#eff8f3;border:1px solid #d3eadd;color:#235f48}
+  .feedback.no{background:#fdf3f1;border:1px solid #f0d5d1;color:#8f3029}
+  .feedback b{font-size:12px}
+  .feedback p{margin:4px 0 0;color:#405166}
+  .next{width:100%;border:0;border-radius:11px;background:var(--navy);color:#fff;padding:12px;font-size:12.5px;font-weight:700;margin-top:12px}
+  .next[disabled]{opacity:.4}
+  .result{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px 16px;text-align:center}
+  .result .score{font-size:42px;letter-spacing:-2px;color:var(--navy);line-height:1;margin:8px 0 5px}
+  .result .score small{font-size:12px;color:var(--muted);letter-spacing:0}
+  .result h3{font-size:16px;margin:0 0 7px;color:var(--navy)}
+  .result p{font-size:11.5px;color:var(--muted);line-height:1.7;margin:0 0 14px}
+  .result .wrongs{text-align:left;display:grid;gap:7px;margin:12px 0}
+  .result .wrongs a{text-decoration:none;background:#fbf8f2;border:1px solid #eee3cf;border-radius:9px;padding:9px 10px;color:#62491c;font-size:11px;line-height:1.6}
+  .bigbtn{width:100%;border:0;border-radius:11px;background:var(--navy);color:#fff;padding:12px;font-size:12.5px;font-weight:700;margin-top:8px}
+  .outline{width:100%;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--navy);padding:11px;font-size:12px;margin-top:8px}
+  .policy{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px;margin:9px 0}
+  .policy-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .policy-top .region{font-size:10.5px;color:#fff;background:var(--navy);border-radius:5px;padding:3px 7px}
+  .policy-top .kind{font-size:10.5px;color:var(--copper)}
+  .policy h4{font-size:12.5px;line-height:1.55;margin:8px 0 7px;color:var(--navy)}
+  .policy dl{display:grid;grid-template-columns:42px 1fr;gap:4px 8px;margin:0;font-size:10.5px;line-height:1.6;color:var(--muted)}
+  .policy dt{color:#98a1ae}
+  .policy dd{margin:0}
+  .policy .p-foot{display:flex;justify-content:space-between;gap:8px;border-top:1px dashed var(--line2);margin-top:10px;padding-top:8px;
+    font-size:10px;color:var(--muted);line-height:1.5}
+  .policy .p-status{font-size:10px;border-radius:999px;padding:3px 7px;border:1px solid}
+  .p-status.done{color:#8a8f97;background:#f4f3ef;border-color:#e4e1d9}
+  .p-status.soon{color:#8a3029;background:#fcf0ee;border-color:#f0d0cb}
+  .p-status.later{color:#27547b;background:#edf5fb;border-color:#d5e5f2}
+  .chat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px;margin:12px 0}
+  .chatlog{display:grid;gap:9px;max-height:48vh;overflow-y:auto;padding:2px}
+  .msg{max-width:88%;font-size:11.5px;line-height:1.75;border-radius:11px;padding:9px 11px;white-space:pre-wrap}
+  .msg.a{background:#f5f2ea;color:#35465d;border-top-left-radius:3px;justify-self:start}
+  .msg.u{background:var(--navy);color:#fff;border-top-right-radius:3px;justify-self:end}
+  .quick{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+  .quick::-webkit-scrollbar{display:none}
+  .quick button{flex:none;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:6px 10px;font-size:10.5px}
+  .chatbar{display:flex;gap:7px;margin-top:8px}
+  .chatbar input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;background:#fbfaf7;padding:10px 11px;font-size:12px;
+    color:var(--ink);font-size:16px}
+  .chatbar button{border:0;border-radius:10px;background:var(--navy);color:#fff;padding:0 14px;font-size:11.5px;font-weight:700}
+  .me-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0}
+  .me-head{display:flex;align-items:center;gap:11px}
+  .avatar{width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:21px;
+    border:2px solid var(--gold);flex:none}
+  .me-head b{display:block;font-size:14px;color:var(--navy)}
+  .me-head small{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+  .namebar{display:flex;gap:7px;margin-top:12px}
+  .namebar input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:16px;background:#fbfaf7;color:var(--ink)}
+  .namebar button{border:0;background:var(--navy);color:#fff;border-radius:8px;padding:0 12px;font-size:11px}
+  .mini-stats{display:flex;gap:6px;margin-top:13px}
+  .mini-stats div{flex:1;background:#f7f5ef;border-radius:9px;padding:9px 7px;text-align:center}
+  .mini-stats b{display:block;font-size:15px;color:var(--navy)}
+  .mini-stats span{display:block;font-size:9px;color:var(--muted);margin-top:3px}
+  .legend{font-size:10.5px;color:var(--muted);line-height:1.75;margin:9px 2px 0}
+  .about p{font-size:10.5px;line-height:1.8;color:var(--muted);margin:6px 0}
+  .about b{color:var(--navy)}
+  .wrong-empty{font-size:11px;color:var(--muted);padding:14px;text-align:center;background:#faf8f3;border-radius:9px}
+  .wrong-item{display:flex;gap:9px;align-items:flex-start;justify-content:space-between;border-top:1px solid var(--line2);padding:10px 0}
+  .wrong-item:first-child{border-top:0}
+  .wrong-item .wt{font-size:11px;line-height:1.65;color:#35465d;min-width:0}
+  .wrong-item .wt span{display:block;font-size:9.5px;color:var(--copper);margin-bottom:3px}
+  .wrong-item button{flex:none;border:1px solid var(--line);background:#fff;border-radius:7px;padding:5px 8px;font-size:10px;color:var(--navy)}
+  .tabbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:500px;z-index:40;
+    display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,255,255,.96);
+    border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom));backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);box-shadow:0 -4px 18px rgba(11,36,64,.06)}
+  .tab{border:0;background:none;padding:7px 2px 5px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#8b95a3;font-size:9.5px}
+  .tab svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .tab.on{color:var(--navy);font-weight:700}
+  .toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,12px);opacity:0;background:var(--navy);color:#fff;
+    border-radius:9px;padding:9px 14px;font-size:11.5px;pointer-events:none;transition:.2s;z-index:80;max-width:80vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .kv{font-size:10.5px;line-height:1.7;color:var(--muted)}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand"><span class="mark">砺</span><div><b>砺警</b><small>公安联考 · 手机体验版</small></div></div>
+    <span class="offline">离线 · 本地记录</span>
+  </header>
+
+  <main>
+    <section class="page on" id="page-home">
+      <div class="eyebrow" id="dateLine">今天</div>
+      <h1 id="greeting">今天也向前一步。</h1>
+      <p class="lead">不必一次做完，先把眼前这一题做对。</p>
+
+      <div class="hero">
+        <div class="tag">你的下一步</div>
+        <h2>5 题快测</h2>
+        <p>约 2 分钟，看看今天的手感和薄弱点。</p>
+        <button class="cta" onclick="startQuiz()">开始快测 <small>5 题</small></button>
+        <a class="ghost" href="javascript:setTab('practice')">去专项练习</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span>累计作答</span><b id="sAnswered">0</b><small>本机记录</small></div>
+        <div class="stat"><span>正确率</span><b id="sAcc">0%</b><small id="sCorrect">答对 0 题</small></div>
+        <div class="stat"><span>错题数</span><b id="sWrong">0</b><small>去「我的」重做</small></div>
+      </div>
+
+      <div class="exambox" id="nextExam"></div>
+
+      <div class="section"><h3>练什么</h3><span class="kv">15 道节选题</span></div>
+      <div class="grid2">
+        <button class="mod gold" onclick="startQuiz()"><span class="ico">5</span><div><b>5 题快测</b><small>随机抽题，立刻出分</small></div></button>
+        <button class="mod" onclick="startPractice('')"><span class="ico">练</span><div><b>专项刷题</b><small>按考点逐题看解析</small></div></button>
+        <button class="mod green" onclick="setTab('calendar')"><span class="ico">历</span><div><b>考试日历</b><small>报名、笔试、倒计时</small></div></button>
+        <button class="mod" onclick="setTab('assistant')"><span class="ico">励</span><div><b>小励 · 离线版</b><small>根据记录给下一步建议</small></div></button>
+      </div>
+
+      <div class="section"><h3>你的薄弱点</h3><button onclick="setTab('me')">查看全部</button></div>
+      <div class="chips" id="weakChips"><span class="chip blue">先做一轮快测</span></div>
+      <p class="note">所有作答只保存在本机浏览器，不上传服务器；换浏览器或清缓存会重新开始。</p>
+    </section>
+
+    <section class="page" id="page-practice">
+      <div class="eyebrow">行测 · 节选 15 题</div>
+      <h1>刷题</h1>
+      <p class="lead">点击选项立即判分；答错自动记入错题本。</p>
+      <div class="seg" id="modeSeg">
+        <button class="on" id="segQuiz" onclick="setMode('quiz')">5 题快测</button>
+        <button id="segPractice" onclick="setMode('practice')">专项练习</button>
+      </div>
+      <div class="topics" id="topicChips"></div>
+      <div id="practiceBody"></div>
+    </section>
+
+    <section class="page" id="page-calendar">
+      <div class="eyebrow">考试日历</div>
+      <h1>把节点看清楚。</h1>
+      <p class="lead">报名、笔试、倒计时一页看完；先有节奏，再谈坚持。</p>
+      <div class="topics" id="regionChips"></div>
+      <div id="policyList"></div>
+      <p class="note">数据整理于 2026-12-01，仅作备考提醒；具体时间、职位与条件以官方最新公告为准。</p>
+    </section>
+
+    <section class="page" id="page-assistant">
+      <div class="eyebrow">小励 · 规则版</div>
+      <h1>先看你的记录，再说话。</h1>
+      <p class="lead">这个版本不联网、不调用大模型；只根据本机作答和考试日历回答。</p>
+      <div class="chat">
+        <div class="chatlog" id="chatlog"></div>
+        <div class="quick" id="quickAsk">
+          <button onclick="ask('我今天该练什么')">今天练什么</button>
+          <button onclick="ask('我薄弱在哪')">薄弱在哪</button>
+          <button onclick="ask('江苏什么时候考')">江苏什么时候考</button>
+          <button onclick="ask('怎么复盘')">怎么复盘</button>
+        </div>
+        <div class="chatbar"><input id="chatInput" maxlength="80" placeholder="问小励：今天练什么…" onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">发送</button></div>
+      </div>
+      <p class="note">离线体验版：不连接题库、账号、教师端；完整系统的小励还能查资料和生成专项题。</p>
+    </section>
+
+    <section class="page" id="page-me">
+      <div class="eyebrow">我的记录</div>
+      <h1>只和昨天的自己比。</h1>
+      <p class="lead">数据在本机，随时可以重来。</p>
+
+      <div class="me-card">
+        <div class="me-head"><div class="avatar">砺</div><div><b id="meName">同学</b><small>手机体验版 · 本地身份</small></div></div>
+        <div class="namebar"><input id="nameInput" maxlength="12" placeholder="给自己起个名字" onkeydown="if(event.key==='Enter')saveName()"><button onclick="saveName()">保存</button></div>
+        <div class="mini-stats">
+          <div><b id="mAnswered">0</b><span>累计作答</span></div>
+          <div><b id="mAcc">0%</b><span>正确率</span></div>
+          <div><b id="mToday">0</b><span>今日作答</span></div>
+        </div>
+      </div>
+
+      <div class="section"><h3>错题本</h3><span class="kv" id="wrongCount">0 道</span></div>
+      <div class="me-card" id="wrongList"></div>
+
+      <div class="section"><h3>数据</h3></div>
+      <button class="outline" onclick="exportData()">导出本机记录 JSON</button>
+      <button class="outline" onclick="resetData()">清空作答记录</button>
+
+      <div class="section"><h3>关于这个版本</h3></div>
+      <div class="me-card about">
+        <p><b>这是手机体验版，不是完整服务器版。</b></p>
+        <p>它是单个 HTML 文件，断网也能用；15 道行测节选题、5 个考试节点、离线规则小励、本地错题本。</p>
+        <p><b>没有：</b>账号登录、多端同步、真实留言/PK、教师端、拍照 OCR、大模型批改。完整版在本地 Python 服务中，功能更全。</p>
+        <p>记录只存在当前浏览器；换手机、换浏览器或清缓存后不会保留。</p>
+      </div>
+      <p class="note">砺警 · 公安联考学习工作台 · 手机体验版</p>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="主导航">
+    <button class="tab on" data-tab="home" onclick="setTab('home')"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>首页</button>
+    <button class="tab" data-tab="practice" onclick="setTab('practice')"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>刷题</button>
+    <button class="tab" data-tab="calendar" onclick="setTab('calendar')"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>日历</button>
+    <button class="tab" data-tab="assistant" onclick="setTab('assistant')"><svg viewBox="0 0 24 24"><path d="M5 6h14v11H9l-4 3z"/><path d="M8 10h8M8 13h5"/></svg>小励</button>
+    <button class="tab" data-tab="me" onclick="setTab('me')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c.7-4 3.2-5.7 7-5.7S18.3 16 19 20"/></svg>我的</button>
+  </nav>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script id="quizData" type="application/json">[{"qid":"XY0009","module":"行测-判断推理","topic":"图形推理","difficulty":2,"stem":"△ ○ □ △ ○ □ △ ○ （ ）","options":{"A":"△","B":"○","C":"□","D":"◇"},"answer":"C","explain":"以「△ ○ □」三个图形为一组循环，第 9 个位置是该组的第三个，故为 □。","source":"自编","est_time":50},{"qid":"XY0017","module":"行测-资料分析","topic":"增长率与比重","difficulty":2,"stem":"2025 年某市刑事案件立案 9200 起，同比上升 15%；其中电信网络诈骗案件 2300 起，同比上升 30%。\n2025 年电信网络诈骗案件占刑事案件立案数的比重约为：","options":{"A":"20%","B":"25%","C":"28%","D":"33%"},"answer":"B","explain":"比重 = 2300÷9200 ≈ 25%。题中的同比增速是干扰信息，求比重不需要用到。","source":"自编","est_time":90},{"qid":"XY0011","module":"行测-判断推理","topic":"定义判断","difficulty":1,"stem":"行政调解是指行政机关依照法定职权，对平等主体之间的民事纠纷，以说服教育的方式促成双方自愿达成协议的活动。\n根据上述定义，下列属于行政调解的是：","options":{"A":"法院对一起离婚纠纷进行庭前调解","B":"派出所对邻里噪音纠纷组织双方协商并达成协议","C":"仲裁委对一起合同纠纷作出裁决","D":"居委会调解员劝和一对吵架的夫妻"},"answer":"B","explain":"要件有三：行政机关、平等主体的民事纠纷、说服教育促成协议。A 是法院（司法机关），C 是仲裁裁决（非调解），\nD 是居委会（非行政机关），只有 B 符合。","source":"自编","est_time":70},{"qid":"XY0018","module":"行测-资料分析","topic":"平均数与倍数","difficulty":2,"stem":"某中队 5 名民警一个月内办理行政案件分别为 12、15、9、18、6 起。这组数据的中位数与平均数分别是：","options":{"A":"12 起、12 起","B":"12 起、13 起","C":"15 起、12 起","D":"9 起、13 起"},"answer":"A","explain":"排序后为 6、9、12、15、18，中位数为 12；平均数 =(12+15+9+18+6)÷5=12。两者相等，属易错点。","source":"自编","est_time":75},{"qid":"XY0005","module":"行测-数量关系","topic":"数字推理","difficulty":2,"stem":"2，5，11，23，47，（ ）","options":{"A":"71","B":"93","C":"95","D":"99"},"answer":"C","explain":"相邻两项的差为 3、6、12、24，依次翻倍，下一差为 48，故 47+48=95。","source":"自编","est_time":60},{"qid":"XY0008","module":"行测-数量关系","topic":"数学运算","difficulty":3,"stem":"甲、乙两地相距 60 千米。警车从甲地出发，时速 80 千米；同时巡逻车从乙地出发，时速 40 千米，相向而行。\n两车相遇需要多少分钟？","options":{"A":"24 分钟","B":"30 分钟","C":"36 分钟","D":"45 分钟"},"answer":"B","explain":"相遇时间 = 60÷(80+40) = 0.5 小时 = 30 分钟。注意题目问的是分钟，属「单位陷阱」。","source":"自编","est_time":90},{"qid":"XY0019","module":"行测-常识判断","topic":"时政与法律","difficulty":1,"stem":"根据《中华人民共和国治安管理处罚法》，对违反治安管理行为人的询问查证时间，一般不得超过：","options":{"A":"8 小时","B":"12 小时","C":"24 小时","D":"48 小时"},"answer":"C","explain":"询问查证时间一般不超过 24 小时；情况复杂、依法可能适用行政拘留的，经批准可以延长，但最长不超过 24 小时。","source":"自编","est_time":50},{"qid":"XY0004","module":"行测-言语理解","topic":"片段阅读","difficulty":1,"stem":"反诈宣传进社区，发传单、贴海报、放广播，形式不少，效果却有限。老年人不看传单，年轻人不看海报，\n真正有效的往往是身边人讲身边事。宣传要入脑入心，先得找到人愿意听的那个场景。\n这段文字主要强调：","options":{"A":"反诈宣传的形式应当丰富多样","B":"反诈宣传要找到群众愿意接受的场景","C":"老年人是反诈宣传的重点对象","D":"传统宣传方式已经彻底失效"},"answer":"B","explain":"文段先说形式多但效果有限，再给出「身边人讲身边事」的有效做法，主旨落在「找对场景」。A 恰是文段要反思的做法。","source":"自编","est_time":60},{"qid":"XY0022","module":"行测-常识判断","topic":"科技人文","difficulty":1,"stem":"「苟利国家生死以，岂因祸福避趋之」的作者是：","options":{"A":"林则徐","B":"龚自珍","C":"魏源","D":"左宗棠"},"answer":"A","explain":"该句出自林则徐《赴戍登程口占示家人》，是虎门销烟后被贬伊犁途中所作。","source":"自编","est_time":45},{"qid":"XY0014","module":"行测-判断推理","topic":"类比推理","difficulty":1,"stem":"法律∶约束　相当于　（ ）","options":{"A":"道德∶谴责","B":"制度∶管理","C":"纪律∶处分","D":"规章∶张贴"},"answer":"B","explain":"法律通过约束发挥作用，制度通过管理发挥作用，均为「规范—作用方式」关系。C 的「处分」是违反后的后果，不对应。","source":"自编","est_time":45},{"qid":"XY0015","module":"行测-判断推理","topic":"逻辑判断","difficulty":3,"stem":"某市推行错时共享停车后，关于停车的投诉量下降了 40%，有关部门据此认为该措施有效。\n以下哪项如果为真，最能削弱上述结论？","options":{"A":"该市同期新增了 3 处公共停车场","B":"投诉量下降的同时，投诉渠道由 5 个合并为 1 个","C":"部分车主对错时共享停车的规则不熟悉","D":"相邻城市也在推行类似的错时停车措施"},"answer":"B","explain":"结论是「措施导致投诉下降」。B 说明投诉下降可能只是渠道合并造成的统计变化，直接切断因果，削弱最强。\nA 是另有他因，但不如统计口径变化直接。","source":"自编","est_time":90},{"qid":"XY0002","module":"行测-言语理解","topic":"逻辑填空","difficulty":1,"stem":"面对突发警情，处置民警必须______，不能犹豫观望、贻误战机。","options":{"A":"深思熟虑","B":"当机立断","C":"按部就班","D":"循规蹈矩"},"answer":"B","explain":"「不能犹豫观望、贻误战机」提示需要果断，选「当机立断」。「深思熟虑」虽含褒义，但与「不能犹豫」的语境相悖。","source":"自编","est_time":40},{"qid":"XY0012","module":"行测-判断推理","topic":"定义判断","difficulty":3,"stem":"「首违不罚」是指对当事人初次违法且危害后果轻微并及时改正的，可以不予行政处罚。\n根据上述定义，下列可以适用「首违不罚」的是：","options":{"A":"某餐馆第一次被查出使用过期食材，且已造成顾客食物中毒","B":"某店主首次占道经营，经提醒当日搬离，未影响通行","C":"某司机第二次酒后驾驶被查获","D":"某企业首次偷排污水，被群众举报后仍继续排放"},"answer":"B","explain":"必须同时满足「初次」「后果轻微」「及时改正」。A 有危害后果、C 不是初次、D 未改正，只有 B 三项齐全。","source":"自编","est_time":85},{"qid":"XY0016","module":"行测-判断推理","topic":"逻辑判断","difficulty":3,"stem":"所有参与夜间巡逻的民警都接受了急救培训；小张接受了急救培训。\n由此可以推出：","options":{"A":"小张参与了夜间巡逻","B":"小张没有参与夜间巡逻","C":"有些接受急救培训的人可能未参与夜间巡逻","D":"没有接受急救培训的民警都未参与夜间巡逻"},"answer":"C","explain":"「参与巡逻 → 接受培训」成立，但「接受培训 → 参与巡逻」不成立（肯定后件谬误），故 A 推不出。\nC 使用了「可能」，与题干不矛盾，且 D 是「否后否前」的错误推理。","source":"自编","est_time":80},{"qid":"XY0007","module":"行测-数量关系","topic":"数学运算","difficulty":3,"stem":"一项执法台账整理工作，甲单独做需 10 天，乙单独做需 15 天。两人合作，几天完成？","options":{"A":"5 天","B":"6 天","C":"7 天","D":"8 天"},"answer":"B","explain":"设工作总量为 30，甲效率 3、乙效率 2，合作效率 5，30÷5=6 天。","source":"自编","est_time":80}]</script>
+<script id="policyData" type="application/json">{"updated":"2026-12-01","items":[{"id":"gk2027","region":"全国","kind":"国考","level":"P0","title":"2027 年度国家公务员考试（公安专业科目同卷）","signup":"2026-10-15 至 10-24","exam":"2026-11-29","note":"行测、申论、公安专业科目同日；面试一般在次年 1—3 月","source":"国家公务员局"},{"id":"zj2027","region":"浙江","kind":"省考","level":"P1","title":"2027 年度浙江省考试录用公务员","signup":"2026-11-06 至 11-11","exam":"2026-12-05 至 12-06","note":"笔试分两天，行测与申论分场；公安专业科目按职位要求","source":"浙江省公务员局"},{"id":"js2027","region":"江苏","kind":"省考","level":"P1","title":"2027 年度江苏省考试录用公务员","signup":"2026-11 上旬","exam":"2026-12-20","note":"以江苏省人事考试网公告为准","source":"江苏省人事考试网"},{"id":"sh2027","region":"上海","kind":"市考","level":"P2","title":"2027 年度上海市考试录用公务员","signup":"2026-11 中旬","exam":"2026-12-13","note":"以上海市公务员局公告为准","source":"上海市公务员局"},{"id":"gd2027","region":"广东","kind":"省考","level":"P2","title":"2027 年度广东省考试录用公务员","signup":"2027-01 上旬","exam":"2027-02 下旬","note":"广东近年参加多省联考，以公告为准","source":"广东省人事考试局"}]}</script>
+<script>
+const QUESTIONS = JSON.parse(document.getElementById("quizData").textContent);
+const POLICY_DATA = JSON.parse(document.getElementById("policyData").textContent);
+const POLICIES = POLICY_DATA.items || [];
+const KEY = "lijing.mobile.v1";
+const $ = id => document.getElementById(id);
+const byId = Object.fromEntries(QUESTIONS.map(q => [q.qid, q]));
+
+let state = load();
+let currentTab = "home";
+let practice = { mode: "quiz", ids: [], idx: 0, selected: null, answers: [], topic: "", done: false };
+let chatReady = false;
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) {
+      const s = JSON.parse(raw);
+      return { name: s.name || "", answered: +s.answered || 0, correct: +s.correct || 0,
+        wrong: s.wrong || {}, date: s.date || "", today: +s.today || 0 };
+    }
+  } catch (e) {}
+  return { name: "", answered: 0, correct: 0, wrong: {}, date: "", today: 0 };
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function today() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(() => e.classList.remove("on"), 2100); }
+function fmtDate() { const d = new Date(); return (d.getMonth() + 1) + " 月 " + d.getDate() + " 日 · 星期" + "日一二三四五六"[d.getDay()]; }
+function accuracy() { return state.answered ? Math.round(state.correct / state.answered * 100) : 0; }
+function wrongQids() { return Object.keys(state.wrong || {}); }
+
+function setTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === "page-" + tab));
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  if (tab === "home") renderHome();
+  if (tab === "practice") renderPractice();
+  if (tab === "calendar") renderCalendar();
+  if (tab === "assistant") renderAssistant();
+  if (tab === "me") renderMe();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderHome() {
+  $("dateLine").textContent = fmtDate();
+  const h = new Date().getHours();
+  $("greeting").textContent = h < 6 ? "夜深了，先睡一觉。" : h < 11 ? "早上好，今天也向前一步。" : h < 14 ? "中午好，今天也向前一步。" : h < 18 ? "下午好，今天也向前一步。" : "晚上好，今天也向前一步。";
+  $("sAnswered").textContent = state.answered;
+  $("sAcc").textContent = accuracy() + "%";
+  $("sCorrect").textContent = "答对 " + state.correct + " 题";
+  $("sWrong").textContent = wrongQids().length;
+  const nx = nextExam();
+  if (!nx) { $("nextExam").innerHTML = '<div class="policy-empty">近期暂无可报节点，先按自己的节奏练。</div>'; }
+  else {
+    const d = nx.days;
+    $("nextExam").innerHTML = `<div class="examdate"><b>${d == null ? "—" : d}</b><small>${d == null ? "待定" : "天后"}</small></div>
+      <div class="info"><b>${esc(nx.title)}</b><span>${esc(nx.region)} · ${esc(nx.kind)} · 报名 ${esc(nx.signup)}</span><span>笔试 ${esc(nx.exam)}</span></div>`;
+  }
+  const qids = Object.entries(state.wrong || {}).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  if (qids.length) {
+    $("weakChips").innerHTML = qids.map(([qid, n]) => `<span class="chip">${esc(byId[qid] ? byId[qid].topic : "错题")} ×${n}</span>`).join("");
+  } else {
+    $("weakChips").innerHTML = '<span class="chip blue">先做一轮快测</span>';
+  }
+}
+
+function nextExam() {
+  const now = new Date();
+  const items = POLICIES.map(p => ({ ...p, days: daysLeft(p.exam) })).filter(p => p.days != null && p.days >= 0)
+    .sort((a, b) => a.days - b.days);
+  return items[0] || null;
+}
+function daysLeft(text) {
+  if (!text) return null;
+  const m = String(text).match(/(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return null;
+  const d = new Date(+m[1], +m[2] - 1, +m[3]);
+  const now = new Date();
+  const base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.round((d - base) / 86400000);
+}
+
+function setMode(mode) {
+  practice.mode = mode;
+  $("segQuiz").classList.toggle("on", mode === "quiz");
+  $("segPractice").classList.toggle("on", mode === "practice");
+  if (mode === "quiz") startQuiz();
+  else startPractice(practice.topic || "");
+}
+function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function startQuiz() {
+  practice = { mode: "quiz", ids: shuffle(QUESTIONS).slice(0, 5).map(q => q.qid), idx: 0, selected: null, answers: [], topic: "", done: false };
+  setTab("practice");
+}
+function startPractice(topic) {
+  practice.mode = "practice"; practice.topic = topic || "";
+  const pool = practice.topic ? QUESTIONS.filter(q => q.topic === practice.topic) : QUESTIONS;
+  practice.ids = (pool.length ? pool : QUESTIONS).map(q => q.qid);
+  practice.idx = 0; practice.selected = null; practice.answers = []; practice.done = false;
+  setTab("practice");
+}
+function startReview(qid) {
+  const ids = wrongQids();
+  const ordered = qid && ids.includes(qid) ? [qid, ...ids.filter(x => x !== qid)] : ids;
+  if (!ordered.length) { toast("还没有错题"); return; }
+  practice = { mode: "review", ids: ordered, idx: 0, selected: null, answers: [], topic: "", done: false };
+  setTab("practice");
+}
+function renderTopics() {
+  const box = $("topicChips");
+  if (practice.mode !== "practice") { box.style.display = "none"; return; }
+  box.style.display = "";
+  const topics = [...new Set(QUESTIONS.map(q => q.topic))];
+  box.innerHTML = `<button class="${practice.topic ? "" : "on"}" onclick="startPractice('')">全部</button>` +
+    topics.map(t => `<button class="${practice.topic === t ? "on" : ""}" onclick="startPractice('${esc(t)}')">${esc(t)}</button>`).join("");
+}
+function renderPractice() {
+  renderTopics();
+  if (practice.done) { renderResult(); return; }
+  if (!practice.ids.length) { practice.ids = QUESTIONS.map(q => q.qid); practice.idx = 0; }
+  const q = byId[practice.ids[practice.idx]];
+  if (!q) { practice.ids = QUESTIONS.map(x => x.qid); practice.idx = 0; practice.done = false; renderPractice(); return; }
+  const modeName = practice.mode === "quiz" ? "5 题快测" : practice.mode === "review" ? "错题重做" : "专项练习";
+  const isQuiz = practice.mode === "quiz";
+  $("modeSeg").style.display = practice.mode === "review" ? "none" : "";
+  $("segQuiz").classList.toggle("on", practice.mode === "quiz");
+  $("segPractice").classList.toggle("on", practice.mode === "practice");
+  const answered = practice.selected != null;
+  const correct = practice.selected === q.answer;
+  const opts = Object.entries(q.options || {}).map(([k, v]) => {
+    let cls = "opt";
+    if (answered) {
+      if (k === q.answer) cls += " correct";
+      else if (k === practice.selected) cls += " wrong";
+      else cls += " dim";
+    }
+    return `<button class="${cls}" ${answered ? "disabled" : ""} onclick="choose('${q.qid}','${k}')"><span class="key">${k}</span><span>${esc(v)}</span></button>`;
+  }).join("");
+  const progress = (practice.idx + (answered ? 1 : 0)) / practice.ids.length * 100;
+  $("practiceBody").innerHTML = `
+    <div class="progress"><div class="bar"><i style="width:${progress}%"></i></div><span>${modeName} · ${practice.idx + 1}/${practice.ids.length}</span></div>
+    <div class="qcard">
+      <div class="qmeta"><span class="topic">${esc(q.topic)}</span><span>${esc(q.module)}</span><span>难度 ${q.difficulty === 1 ? "基础" : q.difficulty === 2 ? "进阶" : "挑战"}</span></div>
+      <div class="qstem">${esc(q.stem)}</div>
+      <div class="options">${opts}</div>
+      ${answered ? `<div class="feedback on ${correct ? "ok" : "no"}"><b>${correct ? "答对了" : "答错了"} · 正确答案 ${esc(q.answer)}</b><p>${esc(q.explain || "（暂无解析）")}</p></div>
+      <button class="next" onclick="nextQuestion()">${practice.idx + 1 >= practice.ids.length ? "看结果" : "下一题"}</button>` : ""}
+    </div>
+    ${practice.mode === "quiz" ? '<p class="note">快测随机抽 5 题；不会的题先选，再看解析。</p>' : ''}`;
+}
+function choose(qid, key) {
+  if (practice.selected != null) return;
+  const q = byId[qid]; if (!q) return;
+  practice.selected = key;
+  const correct = key === q.answer;
+  practice.answers.push({ qid, key, correct });
+  record(qid, correct);
+  renderPractice();
+}
+function record(qid, correct) {
+  state.answered++;
+  if (correct) state.correct++;
+  else state.wrong[qid] = (state.wrong[qid] || 0) + 1;
+  const d = today();
+  if (state.date !== d) { state.date = d; state.today = 0; }
+  state.today++;
+  save();
+}
+function nextQuestion() {
+  if (practice.idx + 1 >= practice.ids.length) { practice.done = true; renderPractice(); return; }
+  practice.idx++; practice.selected = null; renderPractice();
+}
+function renderResult() {
+  $("modeSeg").style.display = "none";
+  $("topicChips").style.display = "none";
+  const total = practice.answers.length;
+  const right = practice.answers.filter(a => a.correct).length;
+  const wrong = practice.answers.filter(a => !a.correct);
+  $("practiceBody").innerHTML = `
+    <div class="result">
+      <h3>${practice.mode === "quiz" ? "快测完成" : practice.mode === "review" ? "错题重做完成" : "这一轮完成"}</h3>
+      <div class="score">${right}<small> / ${total} 题</small></div>
+      <p>${right === total && total ? "手感不错。保持节奏，比一次做很多更重要。" : "错题已经记下，去「我的」可以重做。"}</p>
+      ${wrong.length ? `<div class="wrongs">${wrong.map(a => `<a href="javascript:startReview('${a.qid}')">${esc(byId[a.qid] ? byId[a.qid].topic : "")} · ${esc(a.qid)} · 你选了 ${esc(a.key)}，正确答案 ${esc(byId[a.qid] ? byId[a.qid].answer : "")}</a>`).join("")}</div>` : ""}
+      <button class="bigbtn" onclick="${practice.mode === "quiz" ? "startQuiz()" : practice.mode === "review" ? "startReview('')" : "startPractice(practice.topic || '')"}">再来一轮</button>
+      <button class="outline" onclick="setTab('home')">回首页</button>
+    </div>`;
+}
+
+function renderCalendar() {
+  const regions = ["全部", ...new Set(POLICIES.map(p => p.region))];
+  if (!renderCalendar.region) renderCalendar.region = "全部";
+  $("regionChips").innerHTML = regions.map(r => `<button class="${renderCalendar.region === r ? "on" : ""}" onclick="setRegion('${esc(r)}')">${esc(r)}</button>`).join("");
+  const list = POLICIES.filter(p => renderCalendar.region === "全部" || p.region === renderCalendar.region);
+  $("policyList").innerHTML = list.map(p => {
+    const d = daysLeft(p.exam);
+    const st = d == null ? ["待定", "later"] : d < 0 ? ["已结束", "done"] : d <= 7 ? ["还剩 " + d + " 天", "soon"] : ["还剩 " + d + " 天", "later"];
+    return `<article class="policy">
+      <div class="policy-top"><span class="region">${esc(p.region)}</span><span class="kind">${esc(p.kind)}</span><span class="p-status ${st[1]}" style="margin-left:auto">${st[0]}</span></div>
+      <h4>${esc(p.title)}</h4>
+      <dl><dt>报名</dt><dd>${esc(p.signup)}</dd><dt>笔试</dt><dd>${esc(p.exam)}</dd>${p.note ? `<dt>备注</dt><dd>${esc(p.note)}</dd>` : ""}</dl>
+      <div class="p-foot"><span>来源：${esc(p.source)}</span><span>整理：${esc(POLICY_DATA.updated || "2026-12-01")}</span></div>
+    </article>`;
+  }).join("") || '<p class="note">该地区暂无线下节点。</p>';
+}
+function setRegion(r) { renderCalendar.region = r; renderCalendar(); }
+
+function ruleAnswer(text) {
+  const q = String(text || "").trim();
+  if (!q) return "先告诉我你现在最想解决什么：练题、看考试，还是复盘？";
+  const region = POLICIES.find(p => q.includes(p.region));
+  if (region || /国考|省考|市考|考试|报名|笔试/.test(q)) {
+    const found = region ? POLICIES.filter(p => p.region === region.region) : POLICIES.filter(p => q.includes(p.kind) || /国考/.test(q) && p.kind === "国考");
+    const list = (found.length ? found : POLICIES).map(p => ({ ...p, d: daysLeft(p.exam) })).filter(p => p.d != null && p.d >= 0).sort((a, b) => a.d - b.d);
+    if (list.length) {
+      const p = list[0];
+      return `${p.region}${p.kind}：${p.title}。报名 ${p.signup}，笔试 ${p.exam}，距今 ${p.d} 天。${p.note || ""}\n来源：${p.source}。以官方最新公告为准。`;
+    }
+    return "本地日历里近期没有待考节点了，去「考试日历」看全部记录；具体以官方公告为准。";
+  }
+  if (/薄弱|错题|弱项|哪里差/.test(q)) {
+    const list = Object.entries(state.wrong || {}).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    if (!list.length) return "你还没有错题记录。先做一轮 5 题快测，我再根据结果帮你找薄弱点。";
+    return "从本机记录看，你错得最多的是：" + list.map(([qid, n]) => `${byId[qid] ? byId[qid].topic : qid} ×${n}`).join("、") + "。建议先重做错题，再回来看解析。";
+  }
+  if (/练什么|今天|计划|安排/.test(q)) {
+    const list = Object.entries(state.wrong || {}).sort((a, b) => b[1] - a[1]);
+    if (list.length) return "先重做错得最多的「" + (byId[list[0][0]] ? byId[list[0][0]].topic : "错题") + "」，再做一轮 5 题快测。15 分钟就够，不用一次刷很多。";
+    return "先做一轮 5 题快测（约 2 分钟），做完我再看你的正确率和薄弱点。";
+  }
+  if (/复盘|总结|怎么学|方法/.test(q)) {
+    return "复盘分三步：\n1. 看错题，标出是「知识不会」还是「审题/计算失误」；\n2. 把错因写成一句话；\n3. 隔天重做同一题，做对了才算过。\n不用抄整段解析。";
+  }
+  if (/成绩|正确率|答对/.test(q)) {
+    return state.answered ? `本机累计作答 ${state.answered} 题，答对 ${state.correct} 题，正确率 ${accuracy()}%。错题 ${wrongQids().length} 道。` : "还没有作答记录。先做一轮快测吧。";
+  }
+  if (/规则|功能|你是谁|版本/.test(q)) return "我是离线规则版小励：只读本机作答和考试日历，不联网、不调用大模型。完整服务器版还能查资料、生成专项题。";
+  return "这个离线版我主要会回答：今天练什么、薄弱点、考试时间、怎么复盘。\n你想先解决哪一个？";
+}
+function renderAssistant() {
+  if (chatReady) return;
+  chatReady = true;
+  appendMsg("a", "你好，我是小励（离线规则版）。先做一轮快测，或者直接问我：今天练什么、薄弱在哪、江苏什么时候考。");
+}
+function appendMsg(who, text) {
+  const d = document.createElement("div"); d.className = "msg " + who; d.textContent = text;
+  const log = $("chatlog"); log.appendChild(d); log.scrollTop = log.scrollHeight;
+}
+function ask(text) { $("chatInput").value = text; sendChat(); }
+function sendChat() {
+  const input = $("chatInput"); const text = input.value.trim(); if (!text) return;
+  appendMsg("u", text); input.value = "";
+  appendMsg("a", ruleAnswer(text));
+}
+
+function renderMe() {
+  $("meName").textContent = state.name || "同学";
+  $("nameInput").value = state.name || "";
+  $("mAnswered").textContent = state.answered;
+  $("mAcc").textContent = accuracy() + "%";
+  $("mToday").textContent = state.date === today() ? state.today : 0;
+  const list = Object.entries(state.wrong || {}).sort((a, b) => b[1] - a[1]);
+  $("wrongCount").textContent = list.length + " 道";
+  $("wrongList").innerHTML = list.length ? list.slice(0, 30).map(([qid, n]) => {
+    const q = byId[qid];
+    return `<div class="wrong-item"><div class="wt"><span>${esc(q ? q.topic : "错题")} · 错 ${n} 次</span>${esc(q ? q.stem : qid)}</div><button onclick="startReview('${qid}')">重做</button></div>`;
+  }).join("") : '<div class="wrong-empty">还没有错题。做一轮快测，错题会自动出现在这里。</div>';
+}
+function saveName() {
+  state.name = ($("nameInput").value || "").trim().slice(0, 12);
+  save(); $("meName").textContent = state.name || "同学"; toast("已保存");
+}
+function exportData() {
+  const blob = new Blob([JSON.stringify({ exported: new Date().toISOString(), ...state }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "lijing-mobile-record.json"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function resetData() {
+  if (!confirm("清空本机的作答记录和错题？此操作不可恢复。")) return;
+  const name = state.name; state = { name, answered: 0, correct: 0, wrong: {}, date: "", today: 0 }; save();
+  practice = { mode: "quiz", ids: [], idx: 0, selected: null, answers: [], topic: "", done: false };
+  renderHome(); renderMe(); toast("已清空本机记录");
+}
+
+/* 初始：有错题时解析错题；否则首页 */
+renderHome();
+renderCalendar();
+renderMe();
+startQuiz();
+setTab("home");
+</script>
+</body>
+</html>
