@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -64,6 +64,15 @@
   .stat span{display:block;font-size:10px;color:var(--muted);margin-bottom:6px}
   .stat b{display:block;font-size:23px;font-weight:600;color:var(--ink);line-height:1.1;letter-spacing:-.4px}
   .stat small{display:block;font-size:9.5px;color:var(--muted);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fun-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 20px}
+  .fun{display:flex;align-items:center;gap:9px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:11px 10px;color:var(--ink);min-width:0;transition:transform .18s,background .18s}
+  .fun:active{transform:scale(.985);background:#f7faff}
+  .fun-ico{width:29px;height:29px;border-radius:8px;background:#eef4fb;border:1px solid #dbe8f5;color:var(--brand);
+    display:grid;place-items:center;flex:none}
+  .fun-ico svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .fun b{display:block;font-size:11.5px;color:var(--ink);white-space:nowrap}
+  .fun small{display:block;font-size:9.5px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .section{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:19px 2px 9px}
   .section h3{font-size:14px;margin:0;color:var(--navy);letter-spacing:.2px}
   .section a,.section button{border:0;background:none;color:var(--copper);font-size:10.5px;padding:0}
@@ -140,6 +149,44 @@
   .result .wrongs a{text-decoration:none;background:#fbf8f2;border:1px solid #eee3cf;border-radius:9px;padding:9px 10px;color:#62491c;font-size:11px;line-height:1.6}
   .bigbtn{width:100%;border:0;border-radius:11px;background:var(--navy);color:#fff;padding:12px;font-size:12.5px;font-weight:700;margin-top:8px}
   .outline{width:100%;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--navy);padding:11px;font-size:12px;margin-top:8px}
+  .progress .timer{color:var(--red);font-weight:700;background:#fdf0ee;border:1px solid #f0d5cf;border-radius:999px;padding:2px 7px}
+  .progress .combo{color:#8a6516;font-weight:700;background:#fbf3df;border:1px solid #efdda9;border-radius:999px;padding:2px 7px}
+  .fb-line{display:flex;align-items:center;gap:8px}
+  .fb-line .ok-mark{width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;
+    font-size:13px;font-weight:700;flex:none}
+  .cry-svg{width:64px;height:64px;flex:none;overflow:visible}
+  .cry-mini .cry-svg{width:42px;height:42px}
+  .tear{animation:tearDrop 1.5s ease-in-out infinite}
+  .tear.t2{animation-delay:.45s}
+  .cry-box{display:flex;align-items:center;gap:11px;background:#fff7f4;border:1px solid #f3d9d3;border-radius:10px;
+    padding:11px 12px;margin:12px 0;text-align:left}
+  .cry-box b{display:block;font-size:12.5px;color:#8f3029;line-height:1.6}
+  .cry-box p{font-size:10.5px;color:var(--muted);margin:3px 0 0;line-height:1.6}
+  .modal-wrap{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:22px;background:rgba(8,20,35,.58);
+    animation:modalIn .2s ease}
+  .modal-card{width:100%;max-width:310px;background:#fff;border-radius:14px;padding:22px 20px;text-align:center;
+    box-shadow:0 20px 50px rgba(8,20,35,.35);animation:modalCardIn .3s cubic-bezier(.2,.9,.3,1.1)}
+  .perfect-card{position:relative;overflow:hidden;background:#fff;border-radius:14px;padding:20px 20px 18px;text-align:center;
+    box-shadow:0 20px 50px rgba(8,20,35,.35);animation:modalCardIn .3s cubic-bezier(.2,.9,.3,1.1)}
+  .perfect-card:before{content:"";position:absolute;left:-60px;right:-60px;top:-90px;height:180px;border-radius:50%;
+    background:radial-gradient(circle,rgba(201,162,39,.2),transparent 70%);pointer-events:none}
+  .perfect-ring{width:64px;height:64px;margin:0 auto 8px;position:relative}
+  .perfect-ring svg{width:100%;height:100%}
+  .perfect-ring .ring{stroke:#bfe3d0;stroke-width:3;fill:none;stroke-dasharray:166;stroke-dashoffset:166;animation:drawRing .5s ease forwards}
+  .perfect-ring .check{stroke:#1d7a4b;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round;
+    stroke-dasharray:42;stroke-dashoffset:42;animation:drawCheck .35s .35s ease forwards}
+  .perfect-title{font-size:23px;font-weight:700;color:var(--ink);letter-spacing:.2px}
+  .perfect-sub{font-size:11.5px;color:var(--muted);margin-top:4px}
+  .perfect-mascot{width:86px;height:86px;object-fit:contain;margin:4px auto 2px;display:block;animation:floaty 4s ease-in-out infinite}
+  .perfect-msg{font-size:12px;color:#43536a;margin:3px 0 12px}
+  .perfect-actions{display:flex;gap:8px;margin-top:4px}
+  .perfect-actions button{flex:1}
+  .quote-card{width:100%;max-width:310px;background:#fff;border-radius:14px;padding:20px 20px 18px;text-align:center;
+    box-shadow:0 20px 50px rgba(8,20,35,.35);animation:modalCardIn .3s cubic-bezier(.2,.9,.3,1.1)}
+  .quote-label{font-size:10px;letter-spacing:2px;color:var(--copper);font-weight:600}
+  .quote-mascot{width:64px;height:64px;object-fit:contain;margin:9px auto 4px;display:block}
+  .quote-text{font-size:16px;line-height:1.8;color:var(--ink);font-weight:600;margin:7px 4px 15px}
+  .quote-note{font-size:10px;color:var(--muted);margin:2px 0 13px}
   .policy{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px;margin:9px 0}
   .policy-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
   .policy-top .region{font-size:10.5px;color:#fff;background:var(--navy);border-radius:5px;padding:3px 7px}
@@ -256,6 +303,11 @@
   @keyframes ripple{to{transform:scale(3.2);opacity:0}}
   @keyframes confetti{0%{opacity:1;transform:translate(-50%,-50%) rotate(0) scale(1)}
     100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot)) scale(.55)}}
+  @keyframes modalIn{from{opacity:0}to{opacity:1}}
+  @keyframes modalCardIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+  @keyframes drawRing{to{stroke-dashoffset:0}}
+  @keyframes drawCheck{to{stroke-dashoffset:0}}
+  @keyframes tearDrop{0%,100%{transform:translateY(0);opacity:.8}50%{transform:translateY(5px);opacity:1}}
   @media(max-width:540px){.date-pill{background:none;border:0;padding:4px 0}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -282,6 +334,11 @@
       </div>
 
       <div class="exambox" id="nextExam"></div>
+
+      <div class="fun-row">
+        <button class="fun" onclick="startTimed()"><span class="fun-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></span><div><b>60 秒挑战</b><small>5 题限时，拼手速</small></div></button>
+        <button class="fun" onclick="drawQuote()"><span class="fun-ico"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/><path d="M8 9h8M8 13h6"/></svg></span><div><b>今日一签</b><small>抽一句再开始</small></div></button>
+      </div>
 
       <div class="section"><h3>练什么</h3><span class="kv">15 道节选题</span></div>
       <div class="grid2">
@@ -396,10 +453,33 @@ const FOCUS_ART = `<svg viewBox="0 0 100 144" fill="none" stroke="currentColor" 
   <circle cx="64" cy="108" r="22"/>
   <path d="M53 108l8 8 15-17"/>
 </svg>`;
+const MASCOT_SRC = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgMjU2IDI1NiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIGRlc2MiPgogIDx0aXRsZSBpZD0idGl0bGUiPueguuitpiBBSeWwj+WKsTwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPuiTnee0q+iJsuebvuW9ouWtpuS5oOacuuWZqOS6uu+8jOiejeWQiOW+rueskemdouadv+OAgeW8gOaUvuS5puacrOS4jkFJ5pif6IqS77yb6YCP5piO6IOM5pmv77yM5YWo6YOo5Li655+i6YeP6Lev5b6E44CCPC9kZXNjPgogIDxwYXRoIGZpbGw9IiMzRjYzREQiIGQ9Ik0xMjggMTRDMTA2IDM0IDY1IDQ3IDM5IDU2QzMwIDU5IDI2IDY4IDI2IDgyVjEyNUMyNiAxODMgNjggMjIyIDExOSAyNDRRMTI4IDI0OSAxMzcgMjQ0QzE4OCAyMjIgMjMwIDE4MyAyMzAgMTI1VjgyQzIzMCA2OCAyMjYgNTkgMjE3IDU2QzE5MSA0NyAxNTAgMzQgMTI4IDE0WiIvPgogIDxwYXRoIGZpbGw9IiNGRkZGRkYiIGQ9Ik0xMjggMzFDMTA1IDQ5IDcwIDYxIDQ0IDcwUTQwIDcxIDQwIDgzVjEyNUM0MCAxNzYgNzcgMjExIDEyNSAyMzJRMTI4IDIzNCAxMzEgMjMyQzE3OSAyMTEgMjE2IDE3NiAyMTYgMTI1VjgzUTIxNiA3MSAyMTIgNzBDMTg2IDYxIDE1MSA0OSAxMjggMzFaIi8+CiAgPHJlY3QgeD0iNTEiIHk9Ijg4IiB3aWR0aD0iMzgiIGhlaWdodD0iNDMiIHJ4PSIxOSIgZmlsbD0iIzc5NTREOCIvPgogIDxyZWN0IHg9IjE2NyIgeT0iODgiIHdpZHRoPSIzOCIgaGVpZ2h0PSI0MyIgcng9IjE5IiBmaWxsPSIjNzk1NEQ4Ii8+CiAgPHBhdGggZmlsbD0iIzNGNjNERCIgZD0iTTEyOCA1NEM4NiA1NCA2NSA3OCA2NSAxMTJDNjUgMTQzIDgyIDE1NCAxMDEgMTU2Qzg5IDE2MiA4MSAxNzEgNzYgMTgwQzk4IDE4MiAxMTYgMTkyIDEyOCAyMDdDMTQwIDE5MiAxNTggMTgyIDE4MCAxODBDMTc1IDE3MSAxNjcgMTYyIDE1NSAxNTZDMTc0IDE1NCAxOTEgMTQzIDE5MSAxMTJDMTkxIDc4IDE3MCA1NCAxMjggNTRaIi8+CiAgPHBhdGggZmlsbD0iI0I5QURGNSIgZD0iTTEyOCA3NEM5NCA3NCA4MCA4OCA4MCAxMTNDODAgMTM1IDkzIDE0MSAxMjggMTQxQzE2MyAxNDEgMTc2IDEzNSAxNzYgMTEzQzE3NiA4OCAxNjIgNzQgMTI4IDc0WiIvPgogIDxyZWN0IHg9IjEwMCIgeT0iOTQiIHdpZHRoPSIxMyIgaGVpZ2h0PSIyMiIgcng9IjYuNSIgZmlsbD0iI0ZGRkZGRiIvPgogIDxyZWN0IHg9IjE0MyIgeT0iOTQiIHdpZHRoPSIxMyIgaGVpZ2h0PSIyMiIgcng9IjYuNSIgZmlsbD0iI0ZGRkZGRiIvPgogIDxwYXRoIGQ9Ik0xMTkgMTIxUTEyOCAxMzAgMTM3IDEyMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGZpbGw9IiNGRkZGRkYiIGQ9Ik0xMjggMTU2UTEzMiAxNjcgMTQxIDE3MVExMzIgMTc1IDEyOCAxODZRMTI0IDE3NSAxMTUgMTcxUTEyNCAxNjcgMTI4IDE1NloiLz4KICA8cGF0aCBmaWxsPSIjNzk1NEQ4IiBkPSJNNjkgMTg0QzkzIDE4NSAxMTIgMTkyIDEyNCAyMDhWMjI0QzExMCAyMTMgOTIgMjA4IDY5IDIwNVoiLz4KICA8cGF0aCBmaWxsPSIjNzk1NEQ4IiBkPSJNMTg3IDE4NEMxNjMgMTg1IDE0NCAxOTIgMTMyIDIwOFYyMjRDMTQ2IDIxMyAxNjQgMjA4IDE4NyAyMDVaIi8+Cjwvc3ZnPgo=";
+const CRY_FACE = `<svg class="cry-svg" viewBox="0 0 96 96" aria-hidden="true">
+  <circle cx="48" cy="48" r="40" fill="#fff7ec" stroke="#e3bdae" stroke-width="3"/>
+  <circle cx="35" cy="42" r="4.2" fill="#5a463e"/><circle cx="61" cy="42" r="4.2" fill="#5a463e"/>
+  <path d="M28 34q7-5 14-1M54 33q7-4 14 1" fill="none" stroke="#b98f80" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M35 68Q48 57 61 68" fill="none" stroke="#9b5a50" stroke-width="3.4" stroke-linecap="round"/>
+  <path class="tear" d="M27 48c-5 8-5 12 0 14 5-2 5-6 0-14z" fill="#76b7ee"/>
+  <path class="tear t2" d="M69 48c-5 8-5 12 0 14 5-2 5-6 0-14z" fill="#76b7ee"/>
+</svg>`;
+const QUOTES = [
+  "把这一题做对，就是今天最小的胜利。",
+  "慢一点没关系，别停。",
+  "你不需要一次上岸，只需要今天比昨天多会一道。",
+  "错题不是失败，是下一次答对的伏笔。",
+  "现场很吵，先听见自己的笔。",
+  "把会做的做对，就是分数的底盘。",
+  "今天多练十分钟，明天少慌一点。",
+  "你离全对，可能就差再读一遍题。",
+  "上岸不是突然发生的，是每天一点点靠近的。",
+  "别和别人比进度，先把手里的题做完。"
+];
 
 let state = load();
 let currentTab = "home";
-let practice = { mode: "quiz", ids: [], idx: 0, selected: null, answers: [], topic: "", done: false };
+let timerId = null;
+let practice = { mode: "quiz", ids: [], idx: 0, selected: null, answers: [], topic: "", done: false,
+  timed: false, timeLeft: 0, timedOut: false, combo: 0 };
 let chatReady = false;
 
 function load() {
@@ -422,6 +502,7 @@ function accuracy() { return state.answered ? Math.round(state.correct / state.a
 function wrongQids() { return Object.keys(state.wrong || {}); }
 
 function setTab(tab) {
+  if (tab !== "practice" && practice.timed && !practice.done) { clearTimer(); practice.timed = false; }
   currentTab = tab;
   document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === "page-" + tab));
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
@@ -541,22 +622,49 @@ function setMode(mode) {
   else startPractice(practice.topic || "");
 }
 function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function clearTimer() {
+  if (timerId) { clearInterval(timerId); timerId = null; }
+}
 function startQuiz() {
-  practice = { mode: "quiz", ids: shuffle(QUESTIONS).slice(0, 5).map(q => q.qid), idx: 0, selected: null, answers: [], topic: "", done: false };
+  clearTimer();
+  practice = { mode: "quiz", ids: shuffle(QUESTIONS).slice(0, 5).map(q => q.qid), idx: 0, selected: null,
+    answers: [], topic: "", done: false, timed: false, timeLeft: 0, timedOut: false, combo: 0 };
   setTab("practice");
 }
+function startTimed() {
+  clearTimer();
+  practice = { mode: "quiz", ids: shuffle(QUESTIONS).slice(0, 5).map(q => q.qid), idx: 0, selected: null,
+    answers: [], topic: "", done: false, timed: true, timeLeft: 60, timedOut: false, combo: 0 };
+  setTab("practice");
+  timerId = setInterval(tickTimer, 1000);
+}
+function tickTimer() {
+  if (!practice.timed || practice.done) { clearTimer(); return; }
+  practice.timeLeft = Math.max(0, practice.timeLeft - 1);
+  const el = $("timer");
+  if (el) el.textContent = practice.timeLeft + "s";
+  if (practice.timeLeft <= 0) {
+    clearTimer();
+    practice.done = true; practice.timedOut = true;
+    if (currentTab === "practice") renderPractice(); else setTab("practice");
+  }
+}
 function startPractice(topic) {
+  clearTimer();
   practice.mode = "practice"; practice.topic = topic || "";
   const pool = practice.topic ? QUESTIONS.filter(q => q.topic === practice.topic) : QUESTIONS;
   practice.ids = (pool.length ? pool : QUESTIONS).map(q => q.qid);
   practice.idx = 0; practice.selected = null; practice.answers = []; practice.done = false;
+  practice.timed = false; practice.timeLeft = 0; practice.timedOut = false; practice.combo = 0;
   setTab("practice");
 }
 function startReview(qid) {
   const ids = wrongQids();
   const ordered = qid && ids.includes(qid) ? [qid, ...ids.filter(x => x !== qid)] : ids;
   if (!ordered.length) { toast("还没有错题"); return; }
-  practice = { mode: "review", ids: ordered, idx: 0, selected: null, answers: [], topic: "", done: false };
+  clearTimer();
+  practice = { mode: "review", ids: ordered, idx: 0, selected: null, answers: [], topic: "", done: false,
+    timed: false, timeLeft: 0, timedOut: false, combo: 0 };
   setTab("practice");
 }
 function renderTopics() {
@@ -573,9 +681,9 @@ function renderPractice() {
   if (!practice.ids.length) { practice.ids = QUESTIONS.map(q => q.qid); practice.idx = 0; }
   const q = byId[practice.ids[practice.idx]];
   if (!q) { practice.ids = QUESTIONS.map(x => x.qid); practice.idx = 0; practice.done = false; renderPractice(); return; }
-  const modeName = practice.mode === "quiz" ? "5 题快测" : practice.mode === "review" ? "错题重做" : "专项练习";
+  const modeName = practice.timed ? "60 秒挑战" : practice.mode === "quiz" ? "5 题快测" : practice.mode === "review" ? "错题重做" : "专项练习";
   const isQuiz = practice.mode === "quiz";
-  $("modeSeg").style.display = practice.mode === "review" ? "none" : "";
+  $("modeSeg").style.display = (practice.mode === "review" || practice.timed) ? "none" : "";
   $("segQuiz").classList.toggle("on", practice.mode === "quiz");
   $("segPractice").classList.toggle("on", practice.mode === "practice");
   const answered = practice.selected != null;
@@ -591,21 +699,30 @@ function renderPractice() {
   }).join("");
   const progress = (practice.idx + (answered ? 1 : 0)) / practice.ids.length * 100;
   $("practiceBody").innerHTML = `
-    <div class="progress"><div class="bar"><i style="width:${progress}%"></i></div><span>${modeName} · ${practice.idx + 1}/${practice.ids.length}</span></div>
+    <div class="progress"><div class="bar"><i style="width:${progress}%"></i></div><span>${modeName} · ${practice.idx + 1}/${practice.ids.length}</span>
+      ${practice.timed ? `<span class="timer" id="timer">${practice.timeLeft}s</span>` : ""}
+      ${practice.combo > 1 ? `<span class="combo">连对 ${practice.combo}</span>` : ""}
+    </div>
     <div class="qcard">
       <div class="qmeta"><span class="topic">${esc(q.topic)}</span><span>${esc(q.module)}</span><span>难度 ${q.difficulty === 1 ? "基础" : q.difficulty === 2 ? "进阶" : "挑战"}</span></div>
       <div class="qstem">${esc(q.stem)}</div>
       <div class="options">${opts}</div>
-      ${answered ? `<div class="feedback on ${correct ? "ok" : "no"}"><b>${correct ? "答对了" : "答错了"} · 正确答案 ${esc(q.answer)}</b><p>${esc(q.explain || "（暂无解析）")}</p></div>
+      ${answered ? `<div class="feedback on ${correct ? "ok" : "no"}"><div class="fb-line">${correct ? '<span class="ok-mark">✓</span>' : `<span class="cry-mini">${CRY_FACE}</span>`}<b>${correct ? "答对了" : "答错了"} · 正确答案 ${esc(q.answer)}</b></div><p>${esc(q.explain || "（暂无解析）")}</p></div>
       <button class="next" onclick="nextQuestion()">${practice.idx + 1 >= practice.ids.length ? "看结果" : "下一题"}</button>` : ""}
     </div>
-    ${practice.mode === "quiz" ? '<p class="note">快测随机抽 5 题；不会的题先选，再看解析。</p>' : ''}`;
+    ${practice.timed ? '<p class="note">60 秒内答完 5 题；时间到会自动结算，不会的题先跳过。</p>' : practice.mode === "quiz" ? '<p class="note">快测随机抽 5 题；不会的题先选，再看解析。</p>' : ''}`;
 }
 function choose(qid, key) {
   if (practice.selected != null) return;
   const q = byId[qid]; if (!q) return;
   practice.selected = key;
   const correct = key === q.answer;
+  if (correct) {
+    practice.combo = (practice.combo || 0) + 1;
+    if (practice.combo === 3 || practice.combo === 5) toast("连对 " + practice.combo + " 题，状态在线！");
+  } else {
+    practice.combo = 0;
+  }
   practice.answers.push({ qid, key, correct });
   record(qid, correct);
   renderPractice();
@@ -623,22 +740,72 @@ function nextQuestion() {
   if (practice.idx + 1 >= practice.ids.length) { practice.done = true; renderPractice(); return; }
   practice.idx++; practice.selected = null; renderPractice();
 }
+function showPerfectPop(right, count) {
+  const old = $("perfectPop"); if (old) old.remove();
+  const wrap = document.createElement("div");
+  wrap.className = "modal-wrap"; wrap.id = "perfectPop"; wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-label", "全对");
+  wrap.innerHTML = `<div class="perfect-card">
+    <div class="perfect-ring"><svg viewBox="0 0 64 64"><circle class="ring" cx="32" cy="32" r="26"/><path class="check" d="M19 33l9 9 18-20"/></svg></div>
+    <div class="perfect-title">全对！</div>
+    <div class="perfect-sub">${right} / ${count} 题 · 状态在线</div>
+    <img class="perfect-mascot" src="${MASCOT_SRC}" alt="小励">
+    <div class="perfect-msg">这一轮，稳稳拿下。</div>
+    <div class="perfect-actions"><button class="bigbtn" onclick="closePerfect()">收下这份全对</button></div>
+  </div>`;
+  document.body.appendChild(wrap);
+  setTimeout(closePerfect, 4600);
+}
+function closePerfect() { const e = $("perfectPop"); if (e) e.remove(); }
+
+function drawQuote() {
+  const old = $("quoteSheet"); if (old) old.remove();
+  const q = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+  const wrap = document.createElement("div");
+  wrap.className = "modal-wrap"; wrap.id = "quoteSheet"; wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-label", "今日一签");
+  wrap.innerHTML = `<div class="quote-card">
+    <div class="quote-label">今 日 一 签</div>
+    <img class="quote-mascot" src="${MASCOT_SRC}" alt="小励">
+    <div class="quote-text">“${esc(q)}”</div>
+    <div class="quote-note">砺警 · 给备考一点仪式感</div>
+    <div class="perfect-actions"><button class="bigbtn" onclick="closeQuote()">收下这句</button></div>
+  </div>`;
+  document.body.appendChild(wrap);
+  burstConfetti();
+}
+function closeQuote() { const e = $("quoteSheet"); if (e) e.remove(); }
+
 function renderResult() {
+  clearTimer();
   $("modeSeg").style.display = "none";
   $("topicChips").style.display = "none";
+  const count = practice.ids.length;
   const total = practice.answers.length;
   const right = practice.answers.filter(a => a.correct).length;
   const wrong = practice.answers.filter(a => !a.correct);
+  const all = count > 0 && total === count && right === count;
+  const missing = Math.max(0, count - right);
+  const timedOut = !!practice.timedOut;
+  const title = practice.timed ? (timedOut ? "时间到！" : "60 秒挑战完成")
+    : practice.mode === "quiz" ? "快测完成" : practice.mode === "review" ? "错题重做完成" : "这一轮完成";
+  const encourage = all ? "全对！这一轮没有漏网之鱼。" :
+    missing === 1 ? "再接再厉，你离全对就差一道题啦！" : `再接再厉，你离全对就差 ${missing} 道题啦！`;
+  const replay = practice.timed ? "startTimed()" : practice.mode === "quiz" ? "startQuiz()" :
+    practice.mode === "review" ? "startReview('')" : "startPractice(practice.topic || '')";
+  const face = all ? "" : `<div class="cry-box">${CRY_FACE}<div><b>${esc(encourage)}</b><p>${timedOut ? "时间到了，下一轮再快一点。" : "错题已经记下，去「我的」可以重做。"}</p></div></div>`;
   $("practiceBody").innerHTML = `
     <div class="result">
-      <h3>${practice.mode === "quiz" ? "快测完成" : practice.mode === "review" ? "错题重做完成" : "这一轮完成"}</h3>
-      <div class="score">${right}<small> / ${total} 题</small></div>
-      <p>${right === total && total ? "手感不错。保持节奏，比一次做很多更重要。" : "错题已经记下，去「我的」可以重做。"}</p>
+      <h3>${title}</h3>
+      <div class="score">${right}<small> / ${count} 题</small></div>
+      <p>${all ? "手感不错。保持节奏，比一次做很多更重要。" : timedOut ? `你完成了 ${total} / ${count} 题，剩下的题下一轮再来。` : "先看看错在哪，再重做一遍。"}</p>
+      ${face}
       ${wrong.length ? `<div class="wrongs">${wrong.map(a => `<a href="javascript:startReview('${a.qid}')">${esc(byId[a.qid] ? byId[a.qid].topic : "")} · ${esc(a.qid)} · 你选了 ${esc(a.key)}，正确答案 ${esc(byId[a.qid] ? byId[a.qid].answer : "")}</a>`).join("")}</div>` : ""}
-      <button class="bigbtn" onclick="${practice.mode === "quiz" ? "startQuiz()" : practice.mode === "review" ? "startReview('')" : "startPractice(practice.topic || '')"}">再来一轮</button>
+      <button class="bigbtn" onclick="${replay}">再来一轮</button>
       <button class="outline" onclick="setTab('home')">回首页</button>
     </div>`;
-  if (total && right / total >= .8) setTimeout(burstConfetti, 160);
+  if (all) {
+    setTimeout(burstConfetti, 160);
+    setTimeout(() => showPerfectPop(right, count), 220);
+  }
 }
 
 function renderCalendar() {
@@ -745,4 +912,5 @@ setTab("home");
 </script>
 </body>
 </html>
+
 
